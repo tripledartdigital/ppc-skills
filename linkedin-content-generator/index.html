@@ -1,0 +1,418 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Inkwell — LinkedIn Content Engine</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..900;1,9..144,300..900&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+<!-- ================= HERO ================= -->
+<section class="hero">
+  <div class="hero-bg" aria-hidden="true"></div>
+
+  <nav class="nav">
+    <a class="nav-brand" href="#top">
+      <span class="nav-logo" aria-hidden="true"></span>
+      <span class="nav-name">Inkwell</span>
+    </a>
+    <ul class="nav-links">
+      <li><a href="#engine">Engine</a></li>
+      <li><a href="#profiles">Profiles</a></li>
+      <li><a href="#queue">Queue</a></li>
+      <li><a href="#voice">Voice</a></li>
+      <li><a href="#history">History</a></li>
+    </ul>
+    <button class="btn btn-primary" data-action="open-settings">Settings</button>
+  </nav>
+
+  <div class="hero-inner">
+    <h1 class="hero-title">
+      Build LinkedIn content.<br />
+      Deploy in your voice.<br />
+      Run at scale.
+    </h1>
+    <p class="hero-sub">
+      Turn the best posts in your niche into original, on-brand drafts — picked,
+      scored, and generated in your team's voice. One paste. Three drafts.
+      Five-minute posts instead of forty-five.
+    </p>
+    <div class="hero-cta">
+      <button class="btn btn-dark" data-scroll="#engine">Open the Engine</button>
+      <button class="btn btn-ghost" data-scroll="#how">
+        <span class="play" aria-hidden="true">&#9654;</span>
+        How it works
+      </button>
+    </div>
+  </div>
+</section>
+
+<!-- ================= HOW IT WORKS ================= -->
+<section class="section how" id="how">
+  <h2 class="section-title">All in one engine.</h2>
+  <div class="how-grid">
+    <article class="how-card">
+      <h3>Assisted</h3>
+      <p>Paste a winning LinkedIn post. Pick a scenario. The engine drafts three posts in your voice — ready to review.</p>
+      <div class="how-demo">
+        <div class="how-demo-head">
+          <span class="how-demo-dot"></span>
+          <span>Hey there, what should we write today?</span>
+        </div>
+        <div class="how-demo-chips">
+          <span>Draft from a top post</span>
+          <span>Turn a result into a case study</span>
+          <span>Hijack a trending news headline</span>
+          <span>Spin a framework from your playbook</span>
+        </div>
+        <div class="how-demo-input">
+          Paste a LinkedIn post here<span class="cur">|</span>
+        </div>
+      </div>
+    </article>
+
+    <article class="how-card">
+      <h3>Co-pilot</h3>
+      <p>Your brand voice, your team's profiles and your content queue — all in the browser. No backend. Nothing to deploy.</p>
+      <div class="how-visual">
+        <div class="how-tile tile-white">
+          <div class="how-tile-dot"></div>
+        </div>
+        <div class="how-tile tile-orange">
+          <div class="how-tile-star"></div>
+        </div>
+        <div class="how-tile tile-small"></div>
+        <div class="how-tile tile-small alt"></div>
+      </div>
+    </article>
+
+    <article class="how-card">
+      <h3>Auto-pilot</h3>
+      <p>Grow your source list. The engine learns which posts win you engagement and weights its next drafts toward that pattern.</p>
+      <ul class="how-bullets">
+        <li>Engagement-weighted scoring</li>
+        <li>Scenario auto-classification</li>
+        <li>Per-member voice and queue</li>
+        <li>History & re-run in one click</li>
+      </ul>
+    </article>
+
+    <article class="how-card">
+      <h3>Self-driving</h3>
+      <p>When you're ready, plug Apify into the source list. Every morning, your queue is already 80 % full before coffee.</p>
+      <div class="roadmap">
+        <div class="roadmap-row"><span class="pill done">Now</span><span>Manual paste · Claude generation · Review queue</span></div>
+        <div class="roadmap-row"><span class="pill next">Next</span><span>Apify scraping · Scenario auto-routing</span></div>
+        <div class="roadmap-row"><span class="pill later">Later</span><span>Direct publish · Engagement learning loop</span></div>
+      </div>
+    </article>
+  </div>
+</section>
+
+<!-- ================= ENGINE ================= -->
+<section class="section engine" id="engine">
+  <div class="section-head">
+    <div>
+      <h2 class="section-title left">The Engine</h2>
+      <p class="section-sub">Paste a post, pick a scenario, get three drafts.</p>
+    </div>
+    <div class="engine-actions">
+      <button class="btn btn-ghost dark" data-action="auto-classify">
+        <span class="dot"></span>
+        Auto-classify
+      </button>
+      <button class="btn btn-primary" id="generate-btn">Generate posts</button>
+    </div>
+  </div>
+
+  <div class="engine-grid">
+    <!-- LEFT: inputs -->
+    <div class="engine-left">
+      <label class="field">
+        <span class="field-label">Scenario</span>
+        <div class="select-wrap">
+          <select id="scenario">
+            <option value="influencer">1 · Influencer Content Repurposing</option>
+            <option value="news">2 · News & Trend Hijacking</option>
+            <option value="case-study">3 · Case Study Generator</option>
+            <option value="framework">4 · Framework & Playbook</option>
+            <option value="pain-point">5 · Pain Point / Hook Generator</option>
+            <option value="poll">6 · Poll & Engagement</option>
+          </select>
+        </div>
+        <span class="field-hint" id="scenario-hint">
+          Extract the core insight of a winning post. Three original posts in your voice.
+        </span>
+      </label>
+
+      <label class="field">
+        <span class="field-label" id="input-label">Source post</span>
+        <textarea id="source-text" placeholder="Paste the LinkedIn post text here..."></textarea>
+      </label>
+
+      <div class="field-row">
+        <label class="field">
+          <span class="field-label">Source name (optional)</span>
+          <input id="source-name" placeholder="e.g. Lara Acosta" />
+        </label>
+        <label class="field">
+          <span class="field-label">Tier</span>
+          <div class="select-wrap">
+            <select id="source-tier">
+              <option value="A">A — Top voice</option>
+              <option value="B" selected>B — Niche practitioner</option>
+              <option value="C">C — Adjacent space</option>
+              <option value="N/A">N/A</option>
+            </select>
+          </div>
+        </label>
+      </div>
+
+      <div class="field-row">
+        <label class="field">
+          <span class="field-label">Likes (optional)</span>
+          <input id="likes" type="number" inputmode="numeric" placeholder="e.g. 520" />
+        </label>
+        <label class="field">
+          <span class="field-label">Comments (optional)</span>
+          <input id="comments" type="number" inputmode="numeric" placeholder="e.g. 40" />
+        </label>
+        <label class="field">
+          <span class="field-label">Followers (optional)</span>
+          <input id="followers" type="number" inputmode="numeric" placeholder="e.g. 25000" />
+        </label>
+      </div>
+
+      <div class="engagement" id="engagement">
+        <div class="engagement-num"><span id="eng-score">—</span></div>
+        <div class="engagement-meta">
+          <strong id="eng-label">Engagement Score</strong>
+          <span id="eng-path">Add likes / comments / followers to score this post</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- RIGHT: voice snapshot + tips -->
+    <aside class="engine-right">
+      <div class="voice-card">
+        <div class="voice-head">
+          <h3>Your voice snapshot</h3>
+          <button class="btn btn-small" data-action="open-settings">Edit</button>
+        </div>
+        <ul class="voice-list" id="voice-list">
+          <li><span class="k">Writer</span><span class="v" id="vp-name">Not set</span></li>
+          <li><span class="k">Role</span><span class="v" id="vp-role">—</span></li>
+          <li><span class="k">Topics</span><span class="v" id="vp-topics">—</span></li>
+          <li><span class="k">Tone</span><span class="v" id="vp-tone">—</span></li>
+          <li><span class="k">Perspective</span><span class="v" id="vp-persp">—</span></li>
+        </ul>
+      </div>
+
+      <div class="tip">
+        <strong>Pro-tip.</strong>
+        Use the engagement score to triage. Score &gt; 10 is worth generating
+        from. Everything below is probably noise.
+      </div>
+
+      <div class="tip alt">
+        <strong>API key.</strong>
+        Stored only in your browser (localStorage). Each team member runs on
+        their own key until you move to a shared backend.
+      </div>
+    </aside>
+  </div>
+
+  <!-- DRAFTS -->
+  <div class="drafts" id="drafts">
+    <div class="drafts-empty">
+      <div class="drafts-empty-icon"></div>
+      <h3>No drafts yet</h3>
+      <p>Paste a post, hit <strong>Generate</strong> and three drafts will appear here.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ================= PROFILES ================= -->
+<section class="section alt" id="profiles">
+  <div class="section-head">
+    <div>
+      <h2 class="section-title left">Source profiles</h2>
+      <p class="section-sub">Your daily inspiration radar. Start with 30. Grow to 300.</p>
+    </div>
+    <div class="engine-actions">
+      <button class="btn btn-ghost dark" data-action="seed-profiles">Load starter list</button>
+      <button class="btn btn-primary" data-action="add-profile">+ Add profile</button>
+    </div>
+  </div>
+  <div class="profile-table-wrap">
+    <table class="profile-table" id="profile-table">
+      <thead>
+        <tr>
+          <th>Name</th>
+          <th>LinkedIn URL</th>
+          <th>Niche</th>
+          <th>Tier</th>
+          <th>Active</th>
+          <th class="r">Actions</th>
+        </tr>
+      </thead>
+      <tbody id="profile-tbody">
+        <!-- rows injected by JS -->
+      </tbody>
+    </table>
+    <div class="profile-empty" id="profile-empty">
+      No profiles yet. Click <strong>Load starter list</strong> to seed or
+      <strong>+ Add profile</strong> to start fresh.
+    </div>
+  </div>
+</section>
+
+<!-- ================= QUEUE ================= -->
+<section class="section" id="queue">
+  <div class="section-head">
+    <div>
+      <h2 class="section-title left">Content queue</h2>
+      <p class="section-sub">Approved posts sit here until you publish.</p>
+    </div>
+  </div>
+  <div class="queue-grid" id="queue-grid">
+    <div class="queue-empty">Approved drafts will appear here.</div>
+  </div>
+</section>
+
+<!-- ================= HISTORY ================= -->
+<section class="section alt" id="history">
+  <div class="section-head">
+    <div>
+      <h2 class="section-title left">History</h2>
+      <p class="section-sub">Last 50 generations. Stored locally.</p>
+    </div>
+    <div class="engine-actions">
+      <button class="btn btn-ghost dark" data-action="clear-history">Clear history</button>
+    </div>
+  </div>
+  <div class="history-grid" id="history-grid">
+    <div class="history-empty">Nothing generated yet.</div>
+  </div>
+</section>
+
+<footer class="foot">
+  <div>Inkwell · MVP · runs on Claude API in your browser</div>
+  <div class="foot-links">
+    <a href="#top">Top</a>
+    <a href="#" data-action="open-settings">Settings</a>
+  </div>
+</footer>
+
+<!-- ================= SETTINGS DRAWER ================= -->
+<div class="drawer" id="drawer" aria-hidden="true">
+  <div class="drawer-scrim" data-action="close-settings"></div>
+  <aside class="drawer-panel" role="dialog" aria-label="Settings">
+    <header class="drawer-head">
+      <h3>Settings</h3>
+      <button class="icon-btn" data-action="close-settings" aria-label="Close">×</button>
+    </header>
+
+    <div class="drawer-body">
+      <section class="drawer-section">
+        <h4>Claude API</h4>
+        <p class="muted">Your key is stored only in your browser.</p>
+        <label class="field">
+          <span class="field-label">ANTHROPIC_API_KEY</span>
+          <input id="set-api-key" type="password" placeholder="sk-ant-..." />
+        </label>
+        <label class="field">
+          <span class="field-label">Model</span>
+          <div class="select-wrap">
+            <select id="set-model">
+              <option value="claude-opus-4-6">claude-opus-4-6 (highest quality)</option>
+              <option value="claude-sonnet-4-6" selected>claude-sonnet-4-6 (balanced)</option>
+              <option value="claude-haiku-4-5-20251001">claude-haiku-4-5 (fastest)</option>
+            </select>
+          </div>
+        </label>
+      </section>
+
+      <section class="drawer-section">
+        <h4>Brand voice</h4>
+        <p class="muted">This is baked into every generation for this team member.</p>
+
+        <label class="field">
+          <span class="field-label">Writer name</span>
+          <input id="set-name" placeholder="e.g. Saanvi Mehta" />
+        </label>
+        <label class="field">
+          <span class="field-label">Role / Title</span>
+          <input id="set-role" placeholder="e.g. Head of Performance Marketing" />
+        </label>
+        <label class="field">
+          <span class="field-label">Topics you own (comma separated)</span>
+          <input id="set-topics" placeholder="B2B SaaS, paid search, LTV modelling" />
+        </label>
+        <label class="field">
+          <span class="field-label">Writing styles you admire (comma separated)</span>
+          <input id="set-admire" placeholder="Dave Gerhardt, Harry Dry, Chris Walker" />
+        </label>
+
+        <div class="field-row">
+          <label class="field">
+            <span class="field-label">Tone</span>
+            <div class="select-wrap">
+              <select id="set-tone">
+                <option>Formal</option>
+                <option selected>Confident &amp; direct</option>
+                <option>Casual</option>
+                <option>Playful</option>
+              </select>
+            </div>
+          </label>
+          <label class="field">
+            <span class="field-label">Perspective</span>
+            <div class="select-wrap">
+              <select id="set-perspective">
+                <option selected>Practitioner</option>
+                <option>Analyst</option>
+                <option>Founder</option>
+                <option>Educator</option>
+              </select>
+            </div>
+          </label>
+        </div>
+
+        <label class="field">
+          <span class="field-label">Never-say list (comma separated)</span>
+          <input id="set-blacklist" placeholder="synergy, game-changer, ninja, rockstar" />
+        </label>
+
+        <label class="field">
+          <span class="field-label">Audience</span>
+          <textarea id="set-audience" rows="2" placeholder="Founders and growth leads at B2B SaaS companies who care about CAC, pipeline, conversion and retention."></textarea>
+        </label>
+      </section>
+
+      <section class="drawer-section">
+        <h4>Engagement threshold</h4>
+        <p class="muted">Below this score, the engine will warn you the post is weak inspiration.</p>
+        <label class="field">
+          <span class="field-label">Minimum score</span>
+          <input id="set-threshold" type="number" min="0" step="0.5" value="5" />
+        </label>
+      </section>
+    </div>
+
+    <footer class="drawer-foot">
+      <button class="btn btn-ghost dark" data-action="close-settings">Cancel</button>
+      <button class="btn btn-primary" id="save-settings">Save settings</button>
+    </footer>
+  </aside>
+</div>
+
+<!-- ================= TOAST ================= -->
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="./app.js"></script>
+</body>
+</html>
